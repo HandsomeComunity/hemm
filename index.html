@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pintu Hati</title>
+    <style>
+        /* CSS untuk tampilan seperti hacker */
+        body {
+            background-color: black;
+            color: limegreen;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden; /* Sembunyikan scrollbar */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container untuk teks berjalan */
+        .hacker-text-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            white-space: pre;
+            overflow: hidden;
+            font-size: 14px;
+            line-height: 1.2;
+            z-index: -1; /* Posisikan di belakang konten utama */
+        }
+
+        /* Efek teks berjalan */
+        .hacker-text-item {
+            display: block;
+            opacity: 0;
+            animation: fadein 1s forwards;
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; }
+            to { opacity: 0.1; }
+        }
+
+        /* Konten utama di tengah layar */
+        .main-content {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid limegreen;
+            box-shadow: 0 0 10px limegreen;
+        }
+
+        h1 {
+            font-size: 2em;
+            text-shadow: 0 0 5px limegreen;
+        }
+
+        #input-response {
+            background-color: black;
+            border: 1px solid limegreen;
+            color: limegreen;
+            padding: 8px;
+            font-size: 1em;
+            text-transform: lowercase;
+            outline: none;
+            caret-color: limegreen;
+        }
+
+        #response-button {
+            background-color: limegreen;
+            border: 1px solid limegreen;
+            color: black;
+            padding: 8px 12px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        #result-text {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hacker-text-container" id="hacker-text"></div>
+
+    <div class="main-content">
+        <h1>Izinkan Aku Mengakses Pintu Hatimu.</h1>
+        <p>Jawab : oke / tidak</p>
+        <input type="text" id="input-response" placeholder="Ketik jawabanmu...">
+        <br><br>
+        <button id="response-button">Kirim</button>
+        <div id="result-text"></div>
+    </div>
+
+    <script>
+        const hackerTextContainer = document.getElementById('hacker-text');
+        const inputResponse = document.getElementById('input-response');
+        const responseButton = document.getElementById('response-button');
+        const resultText = document.getElementById('result-text');
+
+        // Daftar teks yang lebih terstruktur dan seperti kode
+        const fakeCodeLines = [
+            "Initializing secure connection...",
+            "Establishing data link to target: Pintu Hati",
+            "Accessing primary emotional firewall...",
+            "Bypassing sentimental protocol...",
+            "Searching for vulnerability in: [TRUST.sys]",
+            "Executing backdoor exploit: [LOVE.exe]",
+            "Access granted to directory: C:\\users\\Hati\\Desktop\\",
+            "Listing files: [rasa-suka.dat], [kenangan.img], [perasaan-terdalam.txt]",
+            "Preparing to execute final command...",
+            "Awaiting authorization from user...",
+            "Connection terminated. Awaiting further instruction.",
+            "SYN flood attack failed. Retrying in 10s...",
+            "Encryption key located.",
+            "Decrypting file: [rasa-suka.dat]",
+            "Processing feelings...",
+            "Analyzing emotional response...",
+            "Sending data packet to target: 'Pesan Cinta'",
+            "ERROR: Heartbeat signal not found. Recalibrating...",
+            "STATUS: Connection stable. Awaiting response.",
+        ];
+
+        // Tampilkan teks berjalan secara acak dari daftar di atas
+        function createHackerText() {
+            const textLine = document.createElement('span');
+            textLine.className = 'hacker-text-item';
+            
+            // Pilih baris dari daftar atau buat teks acak
+            const isFakeCode = Math.random() > 0.3; // 70% kemungkinan muncul kode palsu
+            if (isFakeCode) {
+                textLine.textContent = fakeCodeLines[Math.floor(Math.random() * fakeCodeLines.length)];
+            } else {
+                // Teks acak (seperti sebelumnya)
+                const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:",.<>/?`~';
+                let result = '';
+                for (let i = 0; i < 50; i++) {
+                    result += characters.charAt(Math.floor(Math.random() * characters.length));
+                }
+                textLine.textContent = result + ' ' + result;
+            }
+
+            hackerTextContainer.appendChild(textLine);
+
+            // Hapus baris setelah beberapa saat
+            setTimeout(() => {
+                textLine.remove();
+            }, 5000);
+        }
+
+        setInterval(createHackerText, 50); // Buat baris teks setiap 50ms
+
+        // Logika untuk jawaban
+        responseButton.addEventListener('click', () => {
+            handleResponse();
+        });
+
+        inputResponse.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleResponse();
+            }
+        });
+
+        function handleResponse() {
+            const response = inputResponse.value.trim().toLowerCase();
+            if (response === 'oke') {
+                resultText.innerHTML = "Yauuuu thankyou very much. semangat buat interview besok jangan lupa bawa alat tulis jangan sampai lupa ! ! ! !";
+                resultText.style.color = 'limegreen';
+            } else if (response === 'tidak' || response === 'nggak') {
+                resultText.innerHTML = "hmm kamu harus jawab oke sepertinya gitu 🤣🤣🤣";
+                resultText.style.color = 'red';
+                inputResponse.value = '';
+            } else {
+                resultText.innerHTML = "Jawabanmu tidak valid. Silakan ketik 'oke' atau 'tidak'.";
+                resultText.style.color = 'yellow';
+            }
+        }
+    </script>
+
+</body>
+</html>
